@@ -1,0 +1,7 @@
+{
+    // Meta's rust-analyzer fork defaults to Buck/fbsource discovery via `arc`,
+    // which disables normal Cargo.toml detection. Use plain Cargo here.
+    "rust-analyzer.workspace.discoverConfig": null,
+    "rust-analyzer.linkedProjects": ["Cargo.toml"],
+    "rust-analyzer.rustfmt.overrideCommand": null
+}
