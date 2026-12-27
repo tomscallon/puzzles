@@ -1,28 +1,33 @@
+use std::collections::HashMap;
 use std::fmt::Debug;
 
-pub struct Position {
-  row: u8,
-  col: u8,
+#[derive(PartialEq, Eq, Hash)]
+pub struct Position(u8, u8);
+
+impl Debug for Position {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_tuple("Position").field(&self.0).field(&self.1).finish()
+    }
 }
 
-impl Position {
-  pub fn new(row: u8, col: u8) -> Position {
-    Position { row, col }
+impl From<(u8, u8)> for Position {
+  fn from((row, col): (u8, u8)) -> Position {
+    Position(row, col)
   }
 }
 
 pub struct Puzzle {
   rows: u8,
   cols: u8,
-  islands: Vec<Position>,
+  islands: HashMap<Position, u8>,
 }
 
 impl Puzzle {
-  pub fn new(rows: u8, cols: u8, islands: Vec<Position>) -> Puzzle {
+  pub fn new<P: Into<Position>>(rows: u8, cols: u8, islands: HashMap<P, u8>) -> Puzzle {
     Puzzle {
       rows,
       cols,
-      islands,
+      islands: islands.into_iter().map(|(p, s)| (p.into(), s)).collect(),
     }
   }
 }
@@ -32,7 +37,7 @@ impl Debug for Puzzle {
     f.debug_struct("Puzzle")
       .field("rows", &self.rows)
       .field("cols", &self.cols)
-      .field("islands", &self.islands.len())
+      .field("islands", &self.islands)
       .finish()
   }
 }
