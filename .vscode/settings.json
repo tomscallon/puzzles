@@ -3,5 +3,6 @@
     // which disables normal Cargo.toml detection. Use plain Cargo here.
     "rust-analyzer.workspace.discoverConfig": null,
     "rust-analyzer.linkedProjects": ["Cargo.toml"],
-    "rust-analyzer.rustfmt.overrideCommand": null
+    "rust-analyzer.rustfmt.overrideCommand": null,
+    "rust-analyzer.check.overrideCommand": null
 }
